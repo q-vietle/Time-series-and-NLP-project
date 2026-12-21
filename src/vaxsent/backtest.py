@@ -33,7 +33,7 @@ def rolling_origin(y: pd.Series, make_model: Callable[[], Forecaster], n_folds: 
         fc = model.predict(len(test))
         mask = test.notna().to_numpy()
         if observed is not None:
-            mask &= observed.iloc[cutoff:cutoff + horizon].to_numpy(dtype=bool)
+            mask = mask & observed.iloc[cutoff:cutoff + horizon].to_numpy(dtype=bool)
         rows.append({"fold": k, "cutoff": train.index[-1],
                      "selected_order": str(getattr(model, "order", "")),
                      **evaluate(test, fc, train, m, mask)})
