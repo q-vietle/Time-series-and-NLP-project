@@ -1,0 +1,37 @@
+# Candidate interventions for the interrupted-time-series analysis.
+# applies_to: vaccines (series names in analysis.series) whose sentiment the event
+# plausibly targets. Events inside data gaps or too close to the series edges are
+# skipped automatically. Dates are US/EU announcement dates.
+events:
+  - date: 2021-03-15
+    name: EU countries suspend AstraZeneca
+    applies_to: [astrazeneca]
+    source: https://www.pei.de/DE/newsroom/hp-meldungen/2021/210315-voruebergehende-aussetzung-impfung-covid-19-impfstoff-astra-zeneca.html
+  - date: 2021-04-07
+    name: EMA links AstraZeneca to rare clots
+    applies_to: [astrazeneca]
+    source: https://www.ema.europa.eu/en/documents/opinion-any-scientific-matter/use-vaxzevria-prevent-covid-19-article-53-procedure-final-assessment-report_en.pdf
+  - date: 2021-05-10
+    name: Pfizer EUA for ages 12-15
+    applies_to: [pfizer]
+    source: https://content.govdelivery.com/accounts/USFDA/bulletins/2d8857e
+  - date: 2021-06-23
+    name: CDC ACIP reviews mRNA myocarditis
+    applies_to: [pfizer, moderna]
+    source: https://www.cdc.gov/mmwr/volumes/70/wr/mm7027e2.htm
+  - date: 2021-08-23
+    name: FDA full approval of Pfizer (Comirnaty)
+    applies_to: [pfizer]
+    source: https://www.fda.gov/news-events/press-announcements/fda-approves-first-covid-19-vaccine
+  - date: 2021-09-22
+    name: FDA authorises Pfizer booster
+    applies_to: [pfizer]
+    source: https://www.fda.gov/news-events/press-announcements/fda-authorizes-booster-dose-pfizer-biontech-covid-19-vaccine-certain-populations
+  - date: 2021-10-20
+    name: FDA authorises Moderna booster
+    applies_to: [moderna]
+    source: https://content.govdelivery.com/accounts/USFDA/bulletins/2f86a96
+  - date: 2021-10-29
+    name: Pfizer EUA for ages 5-11
+    applies_to: [pfizer]
+    source: https://content.govdelivery.com/accounts/USFDA/bulletins/2f9d0af

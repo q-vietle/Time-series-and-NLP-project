@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An observational analysis of vaccine sentiment on Twitter: research design, methods, findings, and forecast evaluation.">
+  <title>COVID-19 Vaccine Sentiment on Twitter — Analysis Report</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:white;color:#20252a;font:16px/1.7 Georgia,"Times New Roman",serif}main{max-width:940px;margin:auto;padding:48px 38px 60px}header{border-bottom:2px solid #253b4a;padding-bottom:22px;margin-bottom:30px}.document-type,.metadata,nav,table,figcaption,.source,.note,footer,pre{font-family:Arial,sans-serif}.document-type{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#52646f}h1{font-size:34px;line-height:1.25;font-weight:600;margin:13px 0 17px}h2{font-size:25px;margin:38px 0 17px;border-bottom:1px solid #d5dce0;padding-bottom:9px;line-height:1.35}h3{font-size:19px;margin:27px 0 12px;line-height:1.4}p{margin:0 0 16px}a{color:#1a526f;text-underline-offset:3px}a:focus-visible{outline:2px solid #1a526f;outline-offset:3px}.metadata{font-size:12px;color:#5b656c;margin:0 0 16px}nav{font-size:12px;display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:18px}.lead{font-size:17px;color:#3d4850}li{padding-left:4px;margin:7px 0}.table-wrap{max-width:100%;overflow-x:auto;margin:19px 0 7px}table{font-size:12px;width:100%;border-collapse:collapse;line-height:1.5}caption{text-align:left;font-size:13px;font-weight:600;margin-bottom:10px}th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #dce1e4;vertical-align:top}th{background:#f1f4f6;font-weight:600;border-top:1px solid #c4cdd3}tbody tr:last-child td{border-bottom:1px solid #aebdc6}.numeric{text-align:right;white-space:nowrap}.model-row{background:#f7f9fa}.source{font-size:11px;color:#56616a;margin:8px 0 20px;line-height:1.65}.note{font-size:12px;line-height:1.7;background:#f5f7f8;border-left:3px solid #8196a4;padding:13px 17px;margin:19px 0}.equation{font:14px/1.7 Consolas,"Courier New",monospace;white-space:pre-wrap;background:#f5f7f8;padding:13px 17px;margin:17px 0;overflow-wrap:anywhere}figure{margin:24px 0 28px}figure img{width:100%;height:auto;display:block;border:1px solid #e4e8eb}figcaption{font-size:12px;color:#56616a;line-height:1.65;padding-top:10px}.references{font-size:13px}.references li{margin:9px 0}pre{font-size:12px;line-height:1.9;background:#f5f7f8;border:1px solid #dce1e4;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}footer{font-size:11px;color:#56616a;margin-top:35px;padding-top:18px;border-top:1px solid #d5dce0}
+    @media(max-width:600px){main{padding:29px 19px 40px}h1{font-size:27px}h2{font-size:22px}h3{font-size:18px}body{font-size:15px}table{font-size:11px}th,td{padding:9px 8px}.lead{font-size:16px}}
+    @media print{main{max-width:none;padding:0}body{font-size:10.5pt;line-height:1.55}h1{font-size:23pt}h2{font-size:17pt;margin-top:25px}h3{font-size:13pt}nav{display:none}figure,.table-wrap,.note{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}table{font-size:8pt}figcaption,.source{font-size:8pt}figure{margin:15px 0}}
+  </style>
+</head>
+<body><main>
+  <header>
+    <div class="document-type">Data analysis report</div>
+    <h1>COVID-19 Vaccine Sentiment on Twitter:<br>Patterns, Event Associations, and Forecastability</h1>
+    <p class="metadata">Observation window: 12 December 2020–23 November 2021 · Statistical re-evaluation: 6 October 2026</p>
+    <p class="lead">This study converts vaccine-related tweets into daily sentiment estimates, examines changes over time, and tests whether short-term forecasts improve on simple baselines. Pfizer/BioNTech is the primary series; Moderna and AstraZeneca provide comparative context.</p>
+    <nav aria-label="Report contents"><a href="#summary">Executive summary</a><a href="#design">1. Study design</a><a href="#methods">2. Methods</a><a href="#findings">3. Findings</a><a href="#limitations">4. Limitations</a><a href="#conclusions">5. Conclusions</a><a href="#reproducibility">6. Reproducibility</a></nav>
+  </header>
+
+  <section id="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">Executive summary</h2>
+    <p><strong>Purpose and design.</strong> This observational study examines how expressed vaccine sentiment changed on Twitter between December 2020 and November 2021, whether changes aligned with specific announcements, and whether daily sentiment was forecastable. Pfizer/BioNTech is the primary series, with Moderna and AstraZeneca as comparisons. From a source dataset of approximately 228,000 tweets, the analysis uses __LABELLED_TOTAL__ vaccine-group annotations across 347 calendar days; groups can overlap, so this is not a unique-tweet count.</p>
+    <p><strong>Measurement and methods.</strong> Qwen2.5:7b labels sampled tweets as positive, neutral, or negative. Daily polarity is the positive share minus the negative share. Days with fewer than 20 labels are missing. Zero-shot annotation achieves macro-F1 0.673 on a balanced, 300-tweet general-domain benchmark, but vaccine-specific label accuracy is not independently validated. The analysis combines PELT change points, interrupted time series with AR(1) errors, a Pfizer-minus-Moderna comparison, placebo date shifts, and rolling-origin forecasts. Interpolation and model-order selection are confined to each training window.</p>
+    <p><strong>Summarized findings.</strong></p>
+    <ul>
+      <li><strong>A sustained decline in sampled Pfizer sentiment.</strong> Mean polarity falls from +0.367 in the first detected segment to −0.037 in the last, a difference of approximately −0.404. The estimated trend is −0.037 per 30 days for Pfizer and −0.035 for Moderna. Downward breaks occur on 28 July and 25 July, respectively, suggesting a shared period of change without identifying its cause.</li>
+      <li><strong>No detectable discrete shifts at the retained Pfizer event dates.</strong> All three event confidence intervals include zero, with Holm-adjusted p-values of 1.000. This is insufficient evidence for a date-specific level shift, not proof that the events had no effect.</li>
+      <li><strong>Relative event associations have uncertain timing.</strong> On the Pfizer-minus-Moderna series, Pfizer approval is associated with a +0.110 shift (95% CI [0.019, 0.202]; adjusted p = 0.0181), and Moderna booster authorization with a −0.156 shift (95% CI [−0.245, −0.066]; adjusted p = 0.0013). Placebo shifts retain sizable coefficients, and the Moderna effect is largest seven days earlier. A sharply timed causal interpretation is therefore not supported.</li>
+      <li><strong>Forecast gains are stronger for Pfizer than Moderna.</strong> Trend + ARMA reduces mean fold MAE by __PFIZER_NAIVE_REDUCTION__% against naive for Pfizer (MASE 0.844) and __MODERNA_NAIVE_REDUCTION__% for Moderna (MASE 1.157). Moderna improves by only __MODERNA_MEAN_REDUCTION__% against the historical mean. Nominal 95% intervals cover 89.3% and 80.9% of observed targets, respectively. Only 26 and 27 days are scored; AstraZeneca has no adequate final-window targets and cannot be evaluated.</li>
+    </ul>
+    <p><strong>Interpretation.</strong> The strongest evidence concerns the direction and timing of change in the sampled discussions. The event models support associations rather than causal attribution, and forecasting results indicate limited short-term utility rather than established generalization. Labels are machine-generated, Twitter samples are not population-representative, and the same backtest folds support model selection and performance reporting. A human-labeled vaccine audit and a longer evaluation period reserved before model selection are the most useful next steps.</p>
+    <p class="source">The sections below document the design and methods, then provide numerical tables, figures, and links to the underlying results for each finding.</p>
+  </section>
+
+  <section id="design">
+    <h2>1. Study design</h2>
+    <h3>1.1 Research questions</h3>
+    <ol><li>How did expressed sentiment toward Pfizer/BioNTech evolve during the first year of vaccine rollout?</li><li>Were changes associated with authorization or safety announcements, and were they shared with other vaccines?</li><li>Can daily sentiment be forecast more accurately than historical-mean, naive, and weekly seasonal-naive baselines?</li></ol>
+    <p>The design is observational. The unit of analysis is a UTC calendar day within a vaccine-specific keyword sample. The target is expressed sentiment in that sample, not vaccine effectiveness or population-level confidence. Event models estimate temporal associations; this design does not establish causal effects.</p>
+
+    <h3>1.2 Data and sampling</h3>
+    <p>The source is G. Preda’s <a href="https://www.kaggle.com/datasets/gpreda/all-covid19-vaccines-tweets">All COVID-19 Vaccines Tweets</a> dataset, containing approximately 228,000 tweets. Tweets are deduplicated, dates are parsed in UTC, and vaccine groups are defined using text and hashtag keywords. A uniform random sample of at most 60 tweets per day is annotated for each group, using seed 42.</p>
+    <div class="table-wrap"><table><caption>Table 1. Vaccine-specific data available for analysis</caption><thead><tr><th>Series</th><th>Keywords</th><th class="numeric">Matched tweets¹</th><th class="numeric">Annotated tweets</th><th class="numeric">Observed days²</th></tr></thead><tbody>__DATA_ROWS__</tbody></table></div>
+    <p class="source">¹ Matching counts recorded in the original annotation report. ² Days with at least 20 successfully labeled tweets, out of 347 calendar days. Annotated and observed-day counts are calculated from the saved aggregates. <a href="data/README.md">Data description</a>.</p>
+    <p>A tweet can mention multiple vaccines and appear in more than one group. The total of __LABELLED_TOTAL__ annotations is a sum across groups, not a count of unique tweets. Coverage varies: Moderna’s first adequately observed day is 7 February 2021. The source also has a substantial gap from late April to mid-May and additional low-volume days.</p>
+
+    <h3>1.3 Outcome and missing-data definition</h3>
+    <p>Each tweet is labeled positive, neutral, or negative. Daily shares use successfully labeled sampled tweets. The primary outcome is:</p>
+    <div class="equation">polarityₜ = positive shareₜ − negative shareₜ</div>
+    <p>Polarity ranges from −1 to +1. Zero means equal positive and negative shares, not that all tweets are neutral. Days with fewer than 20 valid labels are missing. They remain missing in event analysis and are excluded from forecast scoring. Daily counts describe the annotated sample, not total discussion volume.</p>
+  </section>
+
+  <section id="methods">
+    <h2>2. Methods</h2>
+    <h3>2.1 Sentiment annotation and validation</h3>
+    <p>Qwen2.5:7b runs locally through Ollama. Preprocessing removes URLs, user handles, retweet markers, and hashtag symbols while retaining capitalization, punctuation, and emoji. The prompt asks for the author’s overall attitude, treats factual reporting as neutral, and interprets sarcasm by its intended meaning. Responses are constrained to JSON labels, with temperature 0 and a fixed seed.</p>
+    <p>Zero-shot and few-shot prompting are compared on 300 human-labeled TweetEval test tweets, balanced across three classes. Few-shot uses nine examples sampled from TweetEval train and three illustrative vaccine examples. The train and test samples remain separate.</p>
+    <div class="table-wrap"><table><caption>Table 2. General-domain TweetEval benchmark</caption><thead><tr><th>Strategy</th><th class="numeric">Accuracy</th><th class="numeric">Macro-F1</th><th class="numeric">Negative F1</th><th class="numeric">Neutral F1</th><th class="numeric">Positive F1</th></tr></thead><tbody>__BENCHMARK_ROWS__</tbody></table></div>
+    <p class="source">Saved <a href="results/benchmark_qwen2.5-7b_zero_shot.json">zero-shot</a> and <a href="results/benchmark_qwen2.5-7b_few_shot.json">few-shot</a> benchmarks from the earlier annotation run. Annotation was not repeated during statistical re-evaluation.</p>
+    <p>Zero-shot is retained because its observed macro-F1 is higher and its prompt is simpler. The difference on this small benchmark is not evidence of universal superiority. Neutral classification is the weakest category. The benchmark measures general Twitter sentiment, not label accuracy on vaccine tweets.</p>
+
+    <h3>2.2 Descriptive analysis and change-point detection</h3>
+    <p>Polarity is displayed using a centered 14-day moving average with at least seven non-missing observations. This smoother is descriptive only. ADF and KPSS assess stationarity on the filled diagnostic series. PELT change-point detection uses an L2 cost on observed values, a minimum segment size of 14 observed days, and a noise-scaled, BIC-type penalty.</p>
+    <p>PELT drops missing observations, so segment length counts observed rather than calendar days. Break dates near gaps require careful interpretation.</p>
+
+    <h3>2.3 Event-association models</h3>
+    <p>Interrupted time series (ITS) combines a linear trend, event-level shifts, and AR(1) errors. Time is scaled to [0, 1] for numerical stability. Maximum likelihood with a Kalman filter handles missing days without interpolation:</p>
+    <div class="equation">polarityₜ = α + βt + Σₖ γₖ 1[t ≥ event dateₖ] + uₜ
+uₜ = φuₜ₋₁ + εₜ</div>
+    <p>An event requires at least 14 observed days on each side within 60-day windows, plus at least five observations in each adjacent seven-day window. Holm adjustment applies to event p-values within each fitted series. Configured dates and official sources appear in the <a href="../docs/event-sources.md">event-source register</a>.</p>
+    <p>The Pfizer-minus-Moderna series examines relative changes after vaccine-specific announcements. Differencing can remove shocks that affect both groups equally, but does not guarantee control for confounding. Placebo checks shift each event by ±7, ±14, and ±21 days, holding other event dates fixed.</p>
+
+    <h3>2.4 Forecasting and evaluation</h3>
+    <p>Candidates are the historical mean, last-observation naive, weekly seasonal naive, and polynomial trend with ARMA errors. The full grid considers trend degrees 0–3 and p,q values 0–5. Numerically unsuccessful candidates are excluded; models passing residual Ljung–Box checks are preferred, and AIC ranks candidates within the preferred group.</p>
+    <p>Evaluation uses a 14-day chronological hold-out and four expanding-window rolling-origin folds, each predicting seven days with a seven-day step. Each fold reselects its order using its own training data. Missing values are interpolated within that training window only; trailing gaps use the last available training observation. Future targets influence neither interpolation nor order selection.</p>
+    <p>MAE, RMSE, MASE, and empirical coverage of nominal 95% prediction intervals are calculated on observed targets only. MASE uses the training weekly seasonal-naive error as its scale; a value below one does not, by itself, demonstrate superiority over the test-set naive model. Backtest summaries are unweighted means across scored folds.</p>
+    <p class="note">The lowest mean backtest MASE determines model selection. Because the same folds are used for selection, these scores are selection estimates, not an independent final assessment. The chronological hold-out overlaps part of the rolling evaluation and is reported separately, not treated as independent replication.</p>
+  </section>
+
+  <section id="findings">
+    <h2>3. Findings</h2>
+    <h3>3.1 Pfizer sentiment declines, with a similar broad pattern in Moderna</h3>
+    <p><strong>The Pfizer series moves from a clearly positive early segment to a slightly negative final segment.</strong> PELT estimates mean polarity of +0.367 in the first segment and −0.037 in the final segment: a difference of approximately −0.404. The ITS trend is −0.037 per 30 days for Pfizer and −0.035 for Moderna. The Pfizer-minus-Moderna trend is much smaller, at −0.006 per 30 days.</p>
+    <figure><img src="__IMAGE_COMPARISON__" width="1560" height="585" alt="Centered 14-day polarity averages for Pfizer, Moderna, and AstraZeneca, with declining broad patterns in Pfizer and Moderna."><figcaption>Figure 1. Polarity by vaccine, using centered 14-day averages. Vertical lines identify candidate event dates. Observation coverage differs, so the curves do not represent equally complete samples.</figcaption></figure>
+    <div class="table-wrap"><table><caption>Table 3. Stationarity diagnostics</caption><thead><tr><th>Series</th><th class="numeric">ADF p-value</th><th class="numeric">KPSS p-value</th><th>Interpretation</th></tr></thead><tbody>__DIAGNOSTIC_ROWS__</tbody></table></div>
+    <p class="source">ADF null: unit root. KPSS null: level stationarity. KPSS reports a tabulated boundary of 0.010. These diagnostics use filled series and are affected by gaps.</p>
+    <p>ADF does not reject a unit root for Pfizer or Moderna, while KPSS rejects level stationarity. Both tests reject their respective nulls for AstraZeneca, giving conflicting evidence rather than a clear classification. Trend-based models are examined alongside simple baselines.</p>
+
+    <h3>3.2 Both mRNA series show a late-July downward shift</h3>
+    <div class="table-wrap"><table><caption>Table 4. Pfizer segments identified by PELT</caption><thead><tr><th>Start</th><th>End</th><th class="numeric">Observed days</th><th class="numeric">Mean polarity</th><th class="numeric">Change from previous</th></tr></thead><tbody>__SEGMENT_ROWS__</tbody></table></div>
+    <p>Pfizer’s largest detected downward shift begins on 28 July 2021, changing the segment mean by −0.188. Moderna has a downward shift on 25 July of −0.177. Their proximity suggests a common period of change, but these models do not identify its cause. AstraZeneca has one detected break, on 28 March, and much lower observation coverage.</p>
+    <figure><img src="__IMAGE_CHANGEPOINTS__" width="1560" height="520" alt="Pfizer observations and PELT segment means, with downward shifts on 15 January, 7 April, and 28 July 2021."><figcaption>Figure 2. Pfizer observations and estimated segment means. Breaks describe changes in the observed series; they do not attribute those changes to external events.</figcaption></figure>
+    <p class="source">Sources: <a href="results/analysis/changepoints_pfizer.csv">Pfizer segments</a> and <a href="results/analysis/analysis.json">cross-vaccine estimates</a>.</p>
+
+    <h3>3.3 Retained Pfizer event effects are not distinguishable from zero</h3>
+    <div class="table-wrap"><table><caption>Table 5. Pfizer ITS event associations</caption><thead><tr><th>Date</th><th>Event</th><th class="numeric">Level shift</th><th class="numeric">95% confidence interval</th><th class="numeric">Holm p-value</th></tr></thead><tbody>__PFIZER_ITS_ROWS__</tbody></table></div>
+    <p>All three coefficients have confidence intervals spanning zero and adjusted p-values of 1.000. There is no detectable discrete polarity shift at these dates in this model. This does not establish that announcements had no effect: gradual responses, limited power, or omitted influences could also explain the result. The May authorization for ages 12–15 and October authorization for ages 5–11 fail the local coverage criteria and are excluded.</p>
+
+    <h3>3.4 Relative associations exist, but the timing is not clean</h3>
+    <div class="table-wrap"><table><caption>Table 6. Pfizer-minus-Moderna ITS event associations</caption><thead><tr><th>Date</th><th>Event</th><th class="numeric">Relative level shift</th><th class="numeric">95% confidence interval</th><th class="numeric">Holm p-value</th></tr></thead><tbody>__DIFFERENCE_ITS_ROWS__</tbody></table></div>
+    <p>The positive coefficient after Pfizer approval indicates an increase in Pfizer polarity relative to Moderna in this specification. The negative coefficient around Moderna’s booster authorization indicates a relative change in Moderna’s favor.</p>
+    <figure><img src="__IMAGE_ITS__" width="1560" height="520" alt="Pfizer-minus-Moderna observations and fitted means, with and without event steps."><figcaption>Figure 3. ITS on the difference series. The dashed line removes event-step terms from the fitted model. It is a model-based comparison, not an observed untreated control.</figcaption></figure>
+    <div class="table-wrap"><table><caption>Table 7. Placebo timing checks on the difference series</caption><thead><tr><th>Event-date shift</th><th class="numeric">Pfizer approval effect</th><th class="numeric">Moderna booster effect</th></tr></thead><tbody>__PLACEBO_ROWS__</tbody></table></div>
+    <p>For Pfizer approval, coefficients stay positive when the date is shifted by up to three weeks. For the Moderna booster event, the largest absolute coefficient occurs seven days before authorization. This weakens an interpretation based on a sharply timed announcement effect. Gradual changes, anticipation, other news, or recovery from an earlier decline remain plausible.</p>
+    <p>AstraZeneca’s two event coefficients are −0.045 and −0.057, with adjusted p-values of approximately 0.992. Its 125 observed days and unstable placebo estimates limit inference.</p>
+    <p class="source">Sources: <a href="results/analysis/its_pfizer.csv">Pfizer ITS</a>, <a href="results/analysis/its_pfizer_minus_moderna.csv">difference ITS</a>, and <a href="results/analysis/placebo_pfizer_minus_moderna.csv">placebo estimates</a>. Dates: <a href="../docs/event-sources.md">official event sources</a>.</p>
+
+    <h3>3.5 Forecast improvements depend on the comparator</h3>
+    <div class="table-wrap"><table><caption>Table 8. Rolling-origin forecast performance</caption><thead><tr><th>Series</th><th>Model</th><th class="numeric">MAE</th><th class="numeric">RMSE</th><th class="numeric">MASE</th><th class="numeric">95% coverage</th><th class="numeric">Scored days</th></tr></thead><tbody>__BACKTEST_ROWS__</tbody></table></div>
+    <p>For Pfizer, trend + ARMA reduces mean fold MAE by __PFIZER_NAIVE_REDUCTION__% relative to naive and __PFIZER_SEASONAL_REDUCTION__% relative to seasonal naive. Its MASE is 0.844, and its reported mean fold errors are lower than all three baselines.</p>
+    <p>For Moderna, trend + ARMA reduces MAE by __MODERNA_NAIVE_REDUCTION__% relative to naive but only __MODERNA_MEAN_REDUCTION__% relative to the historical mean. The advantage over the strongest simple comparator is therefore small. MASE 1.157 exceeds the training seasonal-naive scale, despite beating naive on the test windows.</p>
+    <p>Coverage is 89.3% for Pfizer and 80.9% for Moderna, below the nominal 95%. With just 26 and 27 scored days, these estimates are imprecise. AstraZeneca has no adequately observed targets in the final evaluation windows; unavailable scores do not establish strong or weak predictive performance.</p>
+    <div class="table-wrap"><table><caption>Table 9. Chronological 14-day hold-out results</caption><thead><tr><th>Series</th><th>Model</th><th class="numeric">MAE</th><th class="numeric">RMSE</th><th class="numeric">MASE</th><th class="numeric">95% coverage</th></tr></thead><tbody>__HOLDOUT_ROWS__</tbody></table></div>
+    <p>Hold-out trend + ARMA MAE is 0.158 for Pfizer and 0.102 for Moderna, below each series’ baseline errors. The orders selected on hold-out training data are linear trend + AR(1) for Pfizer and cubic trend + ARMA(2,1) for Moderna. Rolling folds select their own orders rather than reusing these.</p>
+    <figure><img src="__IMAGE_FORECAST__" width="1560" height="650" alt="Pfizer hold-out forecasts for mean, naive, trend ARMA, and seasonal naive, with nominal 95 percent intervals."><figcaption>Figure 4. Pfizer 14-day hold-out forecasts and recent training context. Dashed observations and shaded intervals illustrate why average error and interval coverage should be evaluated together.</figcaption></figure>
+    <p class="source">Sources: <a href="results/pfizer/report.json">Pfizer metrics</a>, <a href="results/moderna/report.json">Moderna metrics</a>, and <a href="results/astrazeneca/report.json">AstraZeneca evaluation status</a>. Fold-level scores and configurations are saved alongside the reports.</p>
+  </section>
+
+  <section id="limitations">
+    <h2>4. Limitations</h2>
+    <ul><li><strong>Annotation validity.</strong> General-domain TweetEval results do not establish validity on vaccine discussion. No human-labeled vaccine audit or annotation-error correction is available.</li><li><strong>Sampling and representation.</strong> Keyword-selected Twitter discussion is not representative of the general population. Group overlap and changes in users or topics can influence measured trends.</li><li><strong>Missingness.</strong> Coverage varies by vaccine. Gaps and train-window interpolation affect model estimates; interpolated targets are excluded from scoring.</li><li><strong>Event specification.</strong> ITS estimates level shifts rather than slope changes. Dates are analyst-selected, confounders are incompletely modeled, and parallel trends for the difference series are not established.</li><li><strong>Forecast assessment.</strong> Four folds provide limited generalization evidence. Performance is used for selection, and intervals omit annotation and model-selection uncertainty.</li><li><strong>Multiplicity.</strong> Holm correction applies within individual ITS models, not across all models and placebo analyses. Post-hoc timing explanations remain exploratory.</li></ul>
+  </section>
+
+  <section id="conclusions">
+    <h2>5. Conclusions and next analytical steps</h2>
+    <p>The clearest result is descriptive: sampled Pfizer sentiment declines over the observation period, with a substantial late-July shift also seen in Moderna. Retained Pfizer event dates do not show individually distinguishable level shifts. Relative event associations are detectable in the fitted difference-series specification, but placebo checks prevent a strong announcement-specific causal interpretation.</p>
+    <p>Trend + ARMA produces lower forecast errors than naive for Pfizer and Moderna. The benefit is stronger for Pfizer, which also improves on the historical mean and seasonal naive. Moderna’s small advantage over the mean, interval undercoverage, and the short evaluation period limit claims about practical predictive value. AstraZeneca cannot be assessed on the final windows.</p>
+    <p>Further work should prioritize a human-labeled vaccine sample, sensitivity analysis for annotation error and sampling thresholds, event models with slope changes and confounders, and a longer evaluation period reserved before model selection. These steps address the main uncertainties more directly than additional model complexity alone.</p>
+  </section>
+
+  <section id="reproducibility">
+    <h2>6. Reproducibility and supporting material</h2>
+    <p>The configurable Python pipeline exports daily aggregates, fold-level scores, fitted summaries, model-search outputs, and source-linked event dates. Statistical analysis can be reproduced from saved aggregates without raw-tweet downloads or additional Ollama inference.</p>
+    <pre><code>pip install -e ".[dev]"
+python scripts/reproduce.py
+
+# Rebuild this report from saved results
+python scripts/build_showcase.py</code></pre>
+    <p>Re-evaluation reuses existing annotation outputs. Reproducing modeling does not independently validate the labels. Synthetic demo output is separate from the empirical results in this report.</p>
+    <ol class="references"><li><a href="https://github.com/q-vietle/Time-series-and-NLP-project">Project repository</a> — code and execution instructions.</li><li><a href="https://www.kaggle.com/datasets/gpreda/all-covid19-vaccines-tweets">G. Preda: All COVID-19 Vaccines Tweets</a> — source data.</li><li><a href="https://github.com/cardiffnlp/tweeteval">TweetEval</a> — human-labeled benchmark and train/test splits.</li><li><a href="../docs/methodology.md">Methodology</a> and <a href="../docs/event-sources.md">event-source register</a> — evaluation definitions and intervention timing.</li><li><a href="results/SUMMARY.md">Recomputed results</a> and <a href="results/provenance.json">provenance</a> — metrics, tested environment, and checksums.</li><li><a href="data/pfizer_daily.csv">Pfizer</a>, <a href="data/moderna_daily.csv">Moderna</a>, and <a href="data/astrazeneca_daily.csv">AstraZeneca aggregates</a> — statistical inputs.</li></ol>
+  </section>
+  <footer>Figures and numerical tables are embedded for offline reading. Supporting-material links resolve within the repository. Values are rounded for presentation; comparisons use saved numerical metrics.</footer>
+</main></body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:7b",
+  "mode": "few_shot",
+  "n_shots": 12,
+  "n": 300,
+  "accuracy": 0.6633333333333333,
+  "macro_f1": 0.6475391275391275,
+  "per_class": {
+    "negative": {
+      "precision": 0.6,
+      "recall": 0.96,
+      "f1": 0.7384615384615384
+    },
+    "neutral": {
+      "precision": 0.6,
+      "recall": 0.39,
+      "f1": 0.4727272727272727
+    },
+    "positive": {
+      "precision": 0.8533333333333334,
+      "recall": 0.64,
+      "f1": 0.7314285714285714
+    }
+  },
+  "confusion": {
+    "negative": {
+      "negative": 96,
+      "neutral": 50,
+      "positive": 14
+    },
+    "neutral": {
+      "negative": 4,
+      "neutral": 39,
+      "positive": 22
+    },
+    "positive": {
+      "negative": 0,
+      "neutral": 11,
+      "positive": 64
+    }
+  }
+}

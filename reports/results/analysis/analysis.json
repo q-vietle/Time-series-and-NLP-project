@@ -1,0 +1,633 @@
+{
+  "pfizer": {
+    "n_observed_days": 309,
+    "trend_per_30d": -0.037417844941344355,
+    "ar1": 0.2638346090259778,
+    "changepoints": [
+      {
+        "start": "2020-12-12",
+        "end": "2021-01-14",
+        "n_days": 34,
+        "mean": 0.3669,
+        "sd": 0.1271,
+        "shift_from_prev": null
+      },
+      {
+        "start": "2021-01-15",
+        "end": "2021-04-06",
+        "n_days": 81,
+        "mean": 0.2566,
+        "sd": 0.1383,
+        "shift_from_prev": -0.1103
+      },
+      {
+        "start": "2021-04-07",
+        "end": "2021-07-27",
+        "n_days": 86,
+        "mean": 0.1507,
+        "sd": 0.1426,
+        "shift_from_prev": -0.1059
+      },
+      {
+        "start": "2021-07-28",
+        "end": "2021-11-23",
+        "n_days": 108,
+        "mean": -0.0369,
+        "sd": 0.1717,
+        "shift_from_prev": -0.1876
+      }
+    ],
+    "its": [
+      {
+        "date": "2021-06-23",
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "effect": -0.0339,
+        "ci_low": -0.1239,
+        "ci_high": 0.056,
+        "p": 0.4594,
+        "p_holm": 1.0
+      },
+      {
+        "date": "2021-08-23",
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "effect": 0.0248,
+        "ci_low": -0.0894,
+        "ci_high": 0.139,
+        "p": 0.6705,
+        "p_holm": 1.0
+      },
+      {
+        "date": "2021-09-22",
+        "event": "FDA authorises Pfizer booster",
+        "effect": -0.0045,
+        "ci_low": -0.1188,
+        "ci_high": 0.1099,
+        "p": 0.9391,
+        "p_holm": 1.0
+      }
+    ],
+    "placebo": [
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": -21,
+        "effect": 0.0083,
+        "p": 0.8656
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": -14,
+        "effect": 0.0113,
+        "p": 0.8094
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": -7,
+        "effect": 0.0036,
+        "p": 0.9382
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 0,
+        "effect": -0.0339,
+        "p": 0.4594
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 7,
+        "effect": -0.0937,
+        "p": 0.0371
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 14,
+        "effect": -0.0973,
+        "p": 0.0305
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 21,
+        "effect": -0.0852,
+        "p": 0.0519
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": -21,
+        "effect": -0.0425,
+        "p": 0.3213
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": -14,
+        "effect": -0.0074,
+        "p": 0.8665
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": -7,
+        "effect": -0.0014,
+        "p": 0.9742
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 0,
+        "effect": 0.0248,
+        "p": 0.6705
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 7,
+        "effect": 0.0003,
+        "p": 0.9965
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 14,
+        "effect": 0.0229,
+        "p": 0.7765
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 21,
+        "effect": 0.0046,
+        "p": 0.9627
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": -21,
+        "effect": -0.0344,
+        "p": 0.6627
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": -14,
+        "effect": 0.0001,
+        "p": 0.9989
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": -7,
+        "effect": -0.0077,
+        "p": 0.9022
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": 0,
+        "effect": -0.0045,
+        "p": 0.9391
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": 7,
+        "effect": -0.0344,
+        "p": 0.5243
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": 14,
+        "effect": -0.0262,
+        "p": 0.5774
+      },
+      {
+        "event": "FDA authorises Pfizer booster",
+        "shift_days": 21,
+        "effect": -0.0493,
+        "p": 0.2898
+      }
+    ]
+  },
+  "moderna": {
+    "n_observed_days": 253,
+    "trend_per_30d": -0.035131785862860275,
+    "ar1": 0.3925615001500135,
+    "changepoints": [
+      {
+        "start": "2021-02-07",
+        "end": "2021-02-22",
+        "n_days": 16,
+        "mean": 0.2747,
+        "sd": 0.1425,
+        "shift_from_prev": null
+      },
+      {
+        "start": "2021-02-23",
+        "end": "2021-05-22",
+        "n_days": 69,
+        "mean": 0.4373,
+        "sd": 0.1221,
+        "shift_from_prev": 0.1627
+      },
+      {
+        "start": "2021-05-23",
+        "end": "2021-07-24",
+        "n_days": 58,
+        "mean": 0.3168,
+        "sd": 0.1185,
+        "shift_from_prev": -0.1205
+      },
+      {
+        "start": "2021-07-25",
+        "end": "2021-09-28",
+        "n_days": 57,
+        "mean": 0.1399,
+        "sd": 0.1528,
+        "shift_from_prev": -0.1769
+      },
+      {
+        "start": "2021-09-29",
+        "end": "2021-10-12",
+        "n_days": 14,
+        "mean": -0.0607,
+        "sd": 0.1601,
+        "shift_from_prev": -0.2007
+      },
+      {
+        "start": "2021-10-13",
+        "end": "2021-11-23",
+        "n_days": 39,
+        "mean": 0.1688,
+        "sd": 0.1521,
+        "shift_from_prev": 0.2295
+      }
+    ],
+    "its": [
+      {
+        "date": "2021-06-23",
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "effect": -0.0678,
+        "ci_low": -0.1939,
+        "ci_high": 0.0582,
+        "p": 0.2917,
+        "p_holm": 0.2917
+      },
+      {
+        "date": "2021-10-20",
+        "event": "FDA authorises Moderna booster",
+        "effect": 0.1108,
+        "ci_low": 0.0064,
+        "ci_high": 0.2152,
+        "p": 0.0376,
+        "p_holm": 0.0752
+      }
+    ],
+    "placebo": [
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": -21,
+        "effect": 0.0208,
+        "p": 0.764
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": -14,
+        "effect": -0.0225,
+        "p": 0.7465
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": -7,
+        "effect": -0.0167,
+        "p": 0.8099
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 0,
+        "effect": -0.0678,
+        "p": 0.2917
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 7,
+        "effect": -0.1402,
+        "p": 0.0206
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 14,
+        "effect": -0.1578,
+        "p": 0.0139
+      },
+      {
+        "event": "CDC ACIP reviews mRNA myocarditis",
+        "shift_days": 21,
+        "effect": -0.1625,
+        "p": 0.0081
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": -21,
+        "effect": -0.064,
+        "p": 0.2091
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": -14,
+        "effect": 0.0039,
+        "p": 0.9383
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": -7,
+        "effect": 0.1,
+        "p": 0.057
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 0,
+        "effect": 0.1108,
+        "p": 0.0376
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 7,
+        "effect": 0.0837,
+        "p": 0.1336
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 14,
+        "effect": 0.0267,
+        "p": 0.6555
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 21,
+        "effect": 0.0459,
+        "p": 0.5333
+      }
+    ]
+  },
+  "astrazeneca": {
+    "n_observed_days": 125,
+    "trend_per_30d": -0.01211434759156236,
+    "ar1": 0.2621595878334506,
+    "changepoints": [
+      {
+        "start": "2020-12-30",
+        "end": "2021-03-27",
+        "n_days": 48,
+        "mean": 0.1954,
+        "sd": 0.2123,
+        "shift_from_prev": null
+      },
+      {
+        "start": "2021-03-28",
+        "end": "2021-09-16",
+        "n_days": 77,
+        "mean": 0.0531,
+        "sd": 0.2061,
+        "shift_from_prev": -0.1423
+      }
+    ],
+    "its": [
+      {
+        "date": "2021-03-15",
+        "event": "EU countries suspend AstraZeneca",
+        "effect": -0.0452,
+        "ci_low": -0.2037,
+        "ci_high": 0.1133,
+        "p": 0.5765,
+        "p_holm": 0.9922
+      },
+      {
+        "date": "2021-04-07",
+        "event": "EMA links AstraZeneca to rare clots",
+        "effect": -0.0573,
+        "ci_low": -0.2225,
+        "ci_high": 0.1078,
+        "p": 0.4961,
+        "p_holm": 0.9922
+      }
+    ],
+    "placebo": [
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": -21,
+        "effect": -0.0178,
+        "p": 0.8264
+      },
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": -14,
+        "effect": -0.0722,
+        "p": 0.336
+      },
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": -7,
+        "effect": -0.1134,
+        "p": 0.1286
+      },
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": 0,
+        "effect": -0.0452,
+        "p": 0.5765
+      },
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": 7,
+        "effect": -0.0542,
+        "p": 0.5761
+      },
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": 14,
+        "effect": -0.1635,
+        "p": 0.3546
+      },
+      {
+        "event": "EU countries suspend AstraZeneca",
+        "shift_days": 21,
+        "effect": -0.1264,
+        "p": 0.7046
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": -21,
+        "effect": 0.1194,
+        "p": 0.8467
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": -14,
+        "effect": -0.1255,
+        "p": 0.2197
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": -7,
+        "effect": -0.1012,
+        "p": 0.2593
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": 0,
+        "effect": -0.0573,
+        "p": 0.4961
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": 7,
+        "effect": 0.1159,
+        "p": 0.1737
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": 14,
+        "effect": 0.2323,
+        "p": 0.0133
+      },
+      {
+        "event": "EMA links AstraZeneca to rare clots",
+        "shift_days": 21,
+        "effect": 0.272,
+        "p": 0.0065
+      }
+    ]
+  },
+  "pfizer_minus_moderna": {
+    "n_observed_days": 250,
+    "trend_per_30d": -0.005708117001919853,
+    "ar1": 0.21484503391596982,
+    "changepoints": [
+      {
+        "start": "2021-02-07",
+        "end": "2021-03-01",
+        "n_days": 23,
+        "mean": -0.0386,
+        "sd": 0.1211,
+        "shift_from_prev": null
+      },
+      {
+        "start": "2021-03-02",
+        "end": "2021-09-28",
+        "n_days": 176,
+        "mean": -0.1881,
+        "sd": 0.15,
+        "shift_from_prev": -0.1494
+      },
+      {
+        "start": "2021-09-29",
+        "end": "2021-10-13",
+        "n_days": 14,
+        "mean": 0.0446,
+        "sd": 0.1754,
+        "shift_from_prev": 0.2326
+      },
+      {
+        "start": "2021-10-14",
+        "end": "2021-11-23",
+        "n_days": 37,
+        "mean": -0.2563,
+        "sd": 0.1597,
+        "shift_from_prev": -0.3009
+      }
+    ],
+    "its": [
+      {
+        "date": "2021-08-23",
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "effect": 0.1102,
+        "ci_low": 0.0189,
+        "ci_high": 0.2016,
+        "p": 0.0181,
+        "p_holm": 0.0181
+      },
+      {
+        "date": "2021-10-20",
+        "event": "FDA authorises Moderna booster",
+        "effect": -0.1557,
+        "ci_low": -0.2453,
+        "ci_high": -0.0661,
+        "p": 0.0007,
+        "p_holm": 0.0013
+      }
+    ],
+    "placebo": [
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": -21,
+        "effect": 0.0887,
+        "p": 0.0746
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": -14,
+        "effect": 0.0686,
+        "p": 0.1614
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": -7,
+        "effect": 0.0893,
+        "p": 0.0604
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 0,
+        "effect": 0.1102,
+        "p": 0.0181
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 7,
+        "effect": 0.0631,
+        "p": 0.1891
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 14,
+        "effect": 0.05,
+        "p": 0.3092
+      },
+      {
+        "event": "FDA full approval of Pfizer (Comirnaty)",
+        "shift_days": 21,
+        "effect": 0.066,
+        "p": 0.1752
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": -21,
+        "effect": -0.0252,
+        "p": 0.6509
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": -14,
+        "effect": -0.0677,
+        "p": 0.1791
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": -7,
+        "effect": -0.1757,
+        "p": 0.0001
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 0,
+        "effect": -0.1557,
+        "p": 0.0007
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 7,
+        "effect": -0.1003,
+        "p": 0.0424
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 14,
+        "effect": -0.0649,
+        "p": 0.2103
+      },
+      {
+        "event": "FDA authorises Moderna booster",
+        "shift_days": 21,
+        "effect": -0.0612,
+        "p": 0.4045
+      }
+    ]
+  }
+}

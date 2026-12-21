@@ -1,0 +1,20 @@
+{
+  "source": "Existing zero-shot daily aggregates; annotation was not rerun",
+  "command": "python scripts/reproduce.py --out reports/results",
+  "configuration": "configs/default.yaml",
+  "python": "3.12.9",
+  "dependencies": {
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.8",
+    "pyyaml": "6.0.3",
+    "ruptures": "1.1.10"
+  },
+  "sha256": {
+    "reports\\data\\astrazeneca_daily.csv": "cd9916b3417f3d2c1fa33aada19aa72c402ee6862f8580e1f84e5d0561e5925e",
+    "reports\\data\\moderna_daily.csv": "8869e62753559ebb7f8e780c29962720885782d63c380a7698c224885671b35c",
+    "reports\\data\\pfizer_daily.csv": "52d28db1301aa5af8c75fb3e0f0b0e3b392a939433ac2de56b6253991cb4e3db"
+  }
+}

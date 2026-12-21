@@ -1,0 +1,17 @@
+fold,cutoff,n_scored,mae,rmse,mase,coverage_95,model
+0,2021-10-26,0,,,,,mean
+1,2021-11-02,0,,,,,mean
+2,2021-11-09,0,,,,,mean
+3,2021-11-16,0,,,,,mean
+0,2021-10-26,0,,,,,naive
+1,2021-11-02,0,,,,,naive
+2,2021-11-09,0,,,,,naive
+3,2021-11-16,0,,,,,naive
+0,2021-10-26,0,,,,,trend_arma
+1,2021-11-02,0,,,,,trend_arma
+2,2021-11-09,0,,,,,trend_arma
+3,2021-11-16,0,,,,,trend_arma
+0,2021-10-26,0,,,,,seasonal_naive
+1,2021-11-02,0,,,,,seasonal_naive
+2,2021-11-09,0,,,,,seasonal_naive
+3,2021-11-16,0,,,,,seasonal_naive

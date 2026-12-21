@@ -1,0 +1,28 @@
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:               polarity   No. Observations:                  347
+Model:               SARIMAX(1, 0, 0)   Log Likelihood                 149.022
+Date:                Tue, 06 Oct 2026   AIC                           -284.045
+Time:                        13:43:41   BIC                           -257.100
+Sample:                    12-12-2020   HQIC                          -273.316
+                         - 11-23-2021                                         
+Covariance Type:                  opg                                         
+===========================================================================================================
+                                              coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------
+intercept                                   0.2641      0.030      8.762      0.000       0.205       0.323
+trend                                      -0.4316      0.092     -4.681      0.000      -0.612      -0.251
+CDC ACIP reviews mRNA myocarditis          -0.0339      0.046     -0.740      0.459      -0.124       0.056
+FDA full approval of Pfizer (Comirnaty)     0.0248      0.058      0.425      0.671      -0.089       0.139
+FDA authorises Pfizer booster              -0.0045      0.058     -0.076      0.939      -0.119       0.110
+ar.L1                                       0.2638      0.053      4.935      0.000       0.159       0.369
+sigma2                                      0.0223      0.002     14.339      0.000       0.019       0.025
+===================================================================================
+Ljung-Box (L1) (Q):                   0.01   Jarque-Bera (JB):                47.31
+Prob(Q):                              0.91   Prob(JB):                         0.00
+Heteroskedasticity (H):               1.46   Skew:                            -0.42
+Prob(H) (two-sided):                  0.04   Kurtosis:                         4.60
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).

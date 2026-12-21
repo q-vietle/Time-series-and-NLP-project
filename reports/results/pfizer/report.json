@@ -1,0 +1,179 @@
+{
+  "target": "polarity",
+  "n_periods": 347,
+  "span": [
+    "2020-12-12",
+    "2021-11-23"
+  ],
+  "diagnostics": {
+    "stationarity": {
+      "adf_stat": -2.3847380798123674,
+      "adf_p": 0.1460903862928346,
+      "kpss_stat": 2.608960159225472,
+      "kpss_p": 0.01,
+      "stationary": false
+    },
+    "ljung_box_raw_p": 1.0190364209797519e-158,
+    "selected_order": {
+      "degree": 1,
+      "p": 1,
+      "q": 0
+    },
+    "selected_resid_ljung_box_p": 0.36931138581163725
+  },
+  "holdout": {
+    "trend_arma": {
+      "n_scored": 14.0,
+      "mae": 0.1578,
+      "rmse": 0.2141,
+      "mase": 1.0115,
+      "coverage_95": 0.8571
+    },
+    "naive": {
+      "n_scored": 14.0,
+      "mae": 0.1978,
+      "rmse": 0.264,
+      "mase": 1.2682,
+      "coverage_95": 1.0
+    },
+    "seasonal_naive": {
+      "n_scored": 14.0,
+      "mae": 0.2004,
+      "rmse": 0.27,
+      "mase": 1.2847,
+      "coverage_95": 0.9286
+    },
+    "mean": {
+      "n_scored": 14.0,
+      "mae": 0.2762,
+      "rmse": 0.3073,
+      "mase": 1.7709,
+      "coverage_95": 0.6429
+    }
+  },
+  "backtest": {
+    "trend_arma": {
+      "mae": 0.1324,
+      "rmse": 0.1713,
+      "mase": 0.8441,
+      "coverage_95": 0.8929,
+      "n_scored": 26
+    },
+    "seasonal_naive": {
+      "mae": 0.1786,
+      "rmse": 0.2317,
+      "mase": 1.1381,
+      "coverage_95": 0.8571,
+      "n_scored": 26
+    },
+    "naive": {
+      "mae": 0.2308,
+      "rmse": 0.2719,
+      "mase": 1.4677,
+      "coverage_95": 0.9643,
+      "n_scored": 26
+    },
+    "mean": {
+      "mae": 0.2418,
+      "rmse": 0.2726,
+      "mase": 1.5417,
+      "coverage_95": 0.7857,
+      "n_scored": 26
+    }
+  },
+  "best_model": "trend_arma",
+  "config": {
+    "data": {
+      "path": "data/archive/vaccination_all_tweets.csv",
+      "text_col": "text",
+      "date_col": "date",
+      "id_col": "id",
+      "keywords": [
+        "pfizer",
+        "biontech",
+        "comirnaty"
+      ]
+    },
+    "sentiment": {
+      "model": "qwen2.5:7b",
+      "host": "http://localhost:11434",
+      "mode": "zero_shot",
+      "shots_per_class": 3,
+      "domain_examples": [
+        {
+          "text": "Second Pfizer dose done! Arm is sore but I feel so relieved",
+          "label": "positive"
+        },
+        {
+          "text": "Pfizer to deliver 40 million doses to the EU in Q2",
+          "label": "neutral"
+        },
+        {
+          "text": "Oh great, another 'totally safe' vaccine rushed to market",
+          "label": "negative"
+        }
+      ],
+      "temperature": 0.0,
+      "seed": 42,
+      "timeout": 120.0,
+      "max_retries": 2,
+      "workers": 4,
+      "max_tweets_per_period": 60,
+      "cache_path": "data/cache/llm_labels.jsonl",
+      "tweeteval_dir": "data/tweeteval",
+      "benchmark_size": 300
+    },
+    "aggregation": {
+      "freq": "D",
+      "min_tweets_per_period": 20,
+      "fill_method": "time"
+    },
+    "modeling": {
+      "target": "polarity",
+      "test_size": 14,
+      "poly_degrees": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_p": 5,
+      "max_q": 5,
+      "criterion": "aic",
+      "seasonal_period": 7
+    },
+    "backtest": {
+      "n_folds": 4,
+      "horizon": 7,
+      "step": 7
+    },
+    "analysis": {
+      "series": {
+        "pfizer": "outputs/sentiment_timeseries.csv",
+        "moderna": "outputs/moderna/sentiment_timeseries.csv",
+        "astrazeneca": "outputs/astrazeneca/sentiment_timeseries.csv"
+      },
+      "difference": [
+        [
+          "pfizer",
+          "moderna"
+        ]
+      ],
+      "events_path": "configs/events.yaml",
+      "target": "polarity",
+      "min_tweets": 20,
+      "cp_min_size": 14,
+      "cp_penalty_scale": 3.0,
+      "its_ar": 1,
+      "its_min_days": 14,
+      "out_dir": "outputs/analysis"
+    },
+    "output": {
+      "dir": "reports\\results\\pfizer",
+      "seed": 42
+    }
+  },
+  "evaluation": "Training-window-only interpolation and order selection; observed targets only",
+  "input_source": "provided_daily_aggregate",
+  "n_observed_periods": 309
+}
