@@ -1,5 +1,13 @@
 # Changes
 
+## Unreleased
+
+- Added `scripts/build_account_tables.py` (shareable account-level tables) and
+  `scripts/make_readme_figures.py` (README figures and `reports/readme_numbers.csv`).
+- Compared returning and one-time accounts for three choices of the periods and added a
+  within-account trend. Accounts are matched by creation time.
+- Listed the observed days around each Pfizer event, including the two events that are not estimated.
+
 ## 0.3.0
 
 - Replaced the legacy PDF and Colab notebook with a Python package and Markdown report.

@@ -1,0 +1,68 @@
+name,value,low,high,source
+"labeled tweets, pfizer",16853.0,,,data/pfizer_daily.csv
+"labeled tweets, moderna",15400.0,,,data/moderna_daily.csv
+"Pfizer sentiment, first segment",0.367,,,"analysis/changepoints_pfizer.csv, 2020-12-12 to 2021-01-14"
+"Pfizer sentiment, last segment",-0.037,,,"analysis/changepoints_pfizer.csv, 2021-07-28 to 2021-11-23"
+largest break in the Pfizer series,-0.188,,,"analysis/changepoints_pfizer.csv, 2021-07-28"
+"own-shot tweets, highest monthly share, %",16.605,,,"data/own_shot_monthly.csv, 2021-01"
+"own-shot tweets, share in the last month, %",4.803,,,"data/own_shot_monthly.csv, 2021-11"
+"change in mean label, Dec-Mar to Aug-Nov, all tweets",-0.317,,,data/own_shot_monthly.csv
+"part of that change from fewer own-shot tweets, %",11.319,,,"data/own_shot_monthly.csv, Kitagawa decomposition"
+"mean label of all other tweets, Dec-Mar",0.226,,,data/own_shot_monthly.csv
+"mean label of all other tweets, Aug-Nov",-0.058,,,data/own_shot_monthly.csv
+"change, same accounts, Dec-Mar / Aug-Nov",-0.082,-0.166,0.004,"data/account_windows.csv, 261 accounts"
+"change, different accounts, Dec-Mar / Aug-Nov",-0.343,-0.378,-0.309,"data/account_windows.csv, 7,489 accounts"
+"accounts, Dec-Mar / Aug-Nov",7750.0,,,data/account_windows.csv
+"early mean, returning accounts, Dec-Mar / Aug-Nov",0.148,,,data/account_windows.csv
+"early mean, accounts seen early only, Dec-Mar / Aug-Nov",0.335,,,data/account_windows.csv
+"change, same accounts, Dec-Apr / Jul-Nov",-0.096,-0.167,-0.026,"data/account_windows.csv, 387 accounts"
+"change, different accounts, Dec-Apr / Jul-Nov",-0.29,-0.321,-0.26,"data/account_windows.csv, 9,164 accounts"
+"accounts, Dec-Apr / Jul-Nov",9551.0,,,data/account_windows.csv
+"early mean, returning accounts, Dec-Apr / Jul-Nov",0.145,,,data/account_windows.csv
+"early mean, accounts seen early only, Dec-Apr / Jul-Nov",0.317,,,data/account_windows.csv
+"change, same accounts, Dec-May / Jun-Nov",-0.054,-0.11,0.005,"data/account_windows.csv, 581 accounts"
+"change, different accounts, Dec-May / Jun-Nov",-0.23,-0.258,-0.201,"data/account_windows.csv, 10,686 accounts"
+"accounts, Dec-May / Jun-Nov",11267.0,,,data/account_windows.csv
+"early mean, returning accounts, Dec-May / Jun-Nov",0.148,,,data/account_windows.csv
+"early mean, accounts seen early only, Dec-May / Jun-Nov",0.303,,,data/account_windows.csv
+"within-account trend, first to last day, all tweets, matched by creation time",-0.086,-0.172,-0.0,"data/account_checks.csv, 1,748 accounts"
+"returning accounts, late minus early, Dec-Mar / Aug-Nov, matched by display name",-0.078,-0.168,0.012,"data/account_checks.csv, 258 accounts"
+"returning accounts, late minus early, Dec-Apr / Jul-Nov, matched by display name",-0.106,-0.183,-0.026,"data/account_checks.csv, 374 accounts"
+"returning accounts, late minus early, Dec-May / Jun-Nov, matched by display name",-0.066,-0.128,-0.004,"data/account_checks.csv, 567 accounts"
+"within-account trend, first to last day, all tweets, matched by display name",-0.104,-0.196,-0.012,"data/account_checks.csv, 1,784 accounts"
+"trend over all tweets, first to last day, all tweets",-0.462,,,"data/account_checks.csv, 11,267 accounts"
+"level shift, CDC ACIP reviews mRNA myocarditis",-0.034,-0.124,0.056,"analysis/its_pfizer.csv, 2021-06-23"
+"level shift, FDA full approval of Pfizer (Comirnaty)",0.025,-0.089,0.139,"analysis/its_pfizer.csv, 2021-08-23"
+"level shift, FDA authorises Pfizer booster",-0.004,-0.119,0.11,"analysis/its_pfizer.csv, 2021-09-22"
+"skipped: Pfizer EUA for ages 12-15, observed days in the week before",0.0,,,analysis/event_windows_pfizer.csv
+"skipped: Pfizer EUA for ages 12-15, observed days in the week after",4.0,,,analysis/event_windows_pfizer.csv
+"skipped: Pfizer EUA for ages 5-11, observed days in the week before",4.0,,,analysis/event_windows_pfizer.csv
+"skipped: Pfizer EUA for ages 5-11, observed days in the week after",6.0,,,analysis/event_windows_pfizer.csv
+"level shift, Pfizer minus Moderna, FDA full approval of Pfizer (Comirnaty)",0.11,0.019,0.202,"analysis/its_pfizer_minus_moderna.csv, 2021-08-23"
+same effect with the date moved by 1 to 3 weeks,0.071,0.05,0.089,"analysis/placebo_pfizer_minus_moderna.csv, mean and range"
+"agreement with human labels, zero_shot, %",68.333,,,300 TweetEval tweets
+"recall of neutral tweets, zero_shot, %",45.0,,,300 TweetEval tweets
+"agreement with human labels, few_shot, %",66.333,,,300 TweetEval tweets
+"recall of neutral tweets, few_shot, %",39.0,,,300 TweetEval tweets
+"mean label, Boosters, Dec-Mar",0.214,-0.019,0.448,"data/topics.csv, 28 tweets"
+"mean label, Approval and effectiveness, Dec-Mar",0.371,0.312,0.429,"data/topics.csv, 545 tweets"
+"mean label, Children, Dec-Mar",0.359,0.149,0.569,"data/topics.csv, 39 tweets"
+"mean label, Delta and variants, Dec-Mar",0.206,0.063,0.35,"data/topics.csv, 92 tweets"
+"mean label, Mandates and passports, Dec-Mar",-0.25,-0.568,0.068,"data/topics.csv, 24 tweets"
+"mean label, Side effects and deaths, Dec-Mar",-0.134,-0.212,-0.055,"data/topics.csv, 284 tweets"
+"mean label, Company and money, Dec-Mar",-0.189,-0.318,-0.06,"data/topics.csv, 106 tweets"
+"mean label, Boosters, Aug-Nov",0.277,0.229,0.325,"data/topics.csv, 759 tweets"
+"mean label, Approval and effectiveness, Aug-Nov",0.049,-0.003,0.1,"data/topics.csv, 802 tweets"
+"mean label, Children, Aug-Nov",0.064,-0.04,0.168,"data/topics.csv, 188 tweets"
+"mean label, Delta and variants, Aug-Nov",0.027,-0.081,0.135,"data/topics.csv, 183 tweets"
+"mean label, Mandates and passports, Aug-Nov",-0.332,-0.441,-0.222,"data/topics.csv, 181 tweets"
+"mean label, Side effects and deaths, Aug-Nov",-0.555,-0.62,-0.49,"data/topics.csv, 335 tweets"
+"mean label, Company and money, Aug-Nov",-0.528,-0.616,-0.44,"data/topics.csv, 216 tweets"
+"forecast MASE, pfizer, trend_arma",0.844,,,26 days in 4 weeks
+"forecast MASE, pfizer, seasonal_naive",1.138,,,26 days in 4 weeks
+"forecast MASE, pfizer, naive",1.468,,,26 days in 4 weeks
+"forecast MASE, pfizer, mean",1.542,,,26 days in 4 weeks
+"forecast MASE, moderna, trend_arma",1.157,,,27 days in 4 weeks
+"forecast MASE, moderna, mean",1.18,,,27 days in 4 weeks
+"forecast MASE, moderna, seasonal_naive",1.271,,,27 days in 4 weeks
+"forecast MASE, moderna, naive",1.697,,,27 days in 4 weeks

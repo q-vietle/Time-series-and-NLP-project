@@ -8,8 +8,8 @@
 
 1. **Sentiment về Pfizer giảm đều suốt năm:** polarity (tỉ lệ tích cực − tỉ lệ tiêu cực) đi từ khoảng +0.37 (12/2020) xuống khoảng −0.04 (8–11/2021). Trend ước lượng là −0.037 mỗi 30 ngày.
 2. **Đây là xu hướng chung của vaccine mRNA, không riêng Pfizer.** Moderna giảm cùng tốc độ (−0.035/30 ngày), và cả hai cùng gãy mạnh vào cuối tháng 7/2021 (Pfizer 28/7, Moderna 25/7). Chuỗi hiệu Pfizer − Moderna gần như không có trend (−0.006/30 ngày).
-   - **Phần lớn mức giảm là giữa những tài khoản khác nhau.** Trong 7.790 tài khoản, chỉ 258 tài khoản xuất hiện ở cả đầu kỳ (12–3) lẫn cuối kỳ (8–11). Nhóm này chỉ đổi −0.08 (KTC 95%: −0.17 đến 0.02), còn giữa các tài khoản chỉ xuất hiện một kỳ là −0.34. Dữ liệu vì vậy chưa cho thấy mọi người đổi ý.
-3. **Không sự kiện riêng lẻ nào giải thích được mức giảm của Pfizer.** Trong mô hình ITS, cả 3 sự kiện đủ dữ liệu đều có tác động nhỏ và không có ý nghĩa thống kê (|hiệu ứng| ≤ 0.034; p > 0.45).
+   - **Phần lớn mức giảm là giữa những tài khoản khác nhau.** Những tài khoản vẫn tiếp tục đăng tweet trở nên tiêu cực hơn một chút. Trong 7.750 tài khoản, 261 tài khoản xuất hiện ở cả đầu kỳ (12–3) lẫn cuối kỳ (8–11), và nhóm này đổi −0.08 (KTC 95%: −0.17 đến 0.00). Giữa các tài khoản chỉ xuất hiện một kỳ, mức đổi là −0.34 (−0.38 đến −0.31). Hai cách chọn kỳ rộng hơn cho −0.10 (−0.17 đến −0.03) và −0.05 (−0.11 đến 0.00) ở nhóm quay lại, so với −0.29 và −0.23 giữa các tài khoản khác nhau.
+3. **Chưa phát hiện bước nhảy nào của Pfizer gắn với một sự kiện riêng lẻ.** Trong mô hình ITS, khoảng tin cậy 95% của cả 3 sự kiện đủ dữ liệu đều chứa 0 (|hiệu ứng| ≤ 0.034; p > 0.45). Các khoảng này rộng khoảng ±0.1, nên chưa thể loại trừ những thay đổi cỡ 0.1.
 4. **Các so sánh giữa hai vaccine cho tín hiệu yếu:**
    - Sau khi FDA phê duyệt chính thức Pfizer, khoảng cách Pfizer so với Moderna tăng +0.11 (p Holm = 0.018). Tuy nhiên placebo test cho thấy đây là sự nới dần, không phải một bước nhảy đúng ngày.
    - Quanh đợt cấp phép mũi tăng cường Moderna, Moderna cải thiện tương đối +0.16 (p Holm = 0.001). Thay đổi bắt đầu sớm hơn ngày cấp phép khoảng một tuần.
@@ -44,7 +44,7 @@
 | Few-shot (9 ví dụ TweetEval + 3 ví dụ vaccine) | 0.663 | 0.648 | 0.74 / 0.47 / 0.73 |
 
 - **Vì sao chọn zero-shot:** zero-shot chính xác hơn một chút và nhanh hơn khoảng 1,5 lần. Chênh lệch 0.025 trên 300 tweet nằm trong mức nhiễu, nên điểm mạnh nhất mà dữ liệu cho phép nói là few-shot không mang lại lợi ích gì.
-- **Điểm yếu chính:** model hay nhầm tweet trung tính thành tiêu cực. Project không hiệu chỉnh lỗi này, nên **mức** polarity tuyệt đối có thể thấp hơn thực tế. Các kết luận về **thay đổi** theo thời gian ít bị ảnh hưởng hơn, với điều kiện độ lệch của model không đổi theo thời gian.
+- **Điểm yếu chính:** model hay nhầm tweet trung tính. Trong 100 tweet trung tính, 30 tweet bị gán là tích cực và 25 tweet bị gán là tiêu cực. Project không hiệu chỉnh lỗi này. Các kết luận về **thay đổi** theo thời gian ít bị ảnh hưởng hơn, với điều kiện độ lệch của model không đổi theo thời gian.
 
 ## 3. Mô tả chuỗi sentiment
 

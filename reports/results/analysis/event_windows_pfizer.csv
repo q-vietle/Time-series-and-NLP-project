@@ -1,0 +1,6 @@
+date,event,observed_days_60_before,observed_days_60_after,observed_days_7_before,observed_days_7_after,used
+2021-05-10,Pfizer EUA for ages 12-15,43,51,0,4,False
+2021-06-23,CDC ACIP reviews mRNA myocarditis,40,55,7,7,True
+2021-08-23,FDA full approval of Pfizer (Comirnaty),55,53,7,7,True
+2021-09-22,FDA authorises Pfizer booster,56,53,7,5,True
+2021-10-29,Pfizer EUA for ages 5-11,50,25,4,6,False

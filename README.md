@@ -1,155 +1,66 @@
-# Did people change their mind about the vaccine?
+# COVID-19 vaccine sentiment on Twitter
 
-From December 2020 to November 2021 the mood about the Pfizer vaccine on Twitter went from clearly positive to slightly negative. It is easy to read that as people turning against it.
+Average sentiment about the Pfizer vaccine on Twitter fell from +0.37 in December 2020 to -0.04 by November 2021. This project asks how much of that fall comes from people changing their view and how much from different people tweeting. I labeled 16,853 sampled tweets with a language model (Qwen 2.5 7B, run locally with Ollama) and followed the same accounts over time. Accounts that kept tweeting became slightly more negative, by 0.05 to 0.10 depending on the periods compared. The gap between early accounts and different, later accounts is about three to five times as large.
 
-<p align="center"><img src="reports/figures/mood.png" width="820" alt="Weekly positive share minus negative share for Pfizer and Moderna tweets. Both fall during 2021"></p>
+Methods: LLM annotation with a human-labeled benchmark, change-point detection, bootstrap intervals, a within-account regression, interrupted time series, and ARMA forecasts with rolling evaluation. [Full report](https://q-vietle.github.io/projects/vaccine-sentiment/) · [Report in Vietnamese](reports/report.md)
 
-[Report in English](https://q-vietle.github.io/projects/vaccine-sentiment/) · [Report in Vietnamese](reports/report.md)
+## The decline
 
-A language model running on my own computer labelled up to 60 tweets a day as positive, neutral or negative, 16,853 for Pfizer alone. The number above is the positive share minus the negative share. It breaks most sharply at the end of July 2021. None of the news events tested, such as the full approval in August, moved it by itself.
+Up to 60 tweets per day were drawn at random and labeled positive, neutral or negative. Sentiment is the positive share minus the negative share.
 
-## Do the happy tweets run out?
+<p align="center"><img src="reports/figures/sentiment.png" width="820" alt="Weekly sentiment of Pfizer and Moderna tweets. Both fall during 2021"></p>
 
-Early tweets are full of people happy about their own shot. That has to end at some point.
+Moderna shows a similar fall. For Pfizer, change-point detection places the largest break on July 28, 2021, with a drop of 0.19.
 
-<p align="center"><img src="reports/figures/own_jab.png" width="780" alt="Mood of tweets about the own jab and of all other tweets by month. Both fall, the other tweets from positive to negative"></p>
+## Fewer tweets about one's own shot
 
-It does end: from 17% of the tweets to 5%. But that explains only about a fifth of the fall. The other tweets went from positive to negative by themselves.
+Early in 2021 many tweets came from people pleased about their own vaccination, and those tweets had to become rarer. Their share falls from 17% in January to 5% in November.
 
-## Are they the same people?
+<p align="center"><img src="reports/figures/own_shot.png" width="760" alt="Mean label by month for tweets about the author's own shot and for all other tweets. The other tweets fall from 0.31 to minus 0.13"></p>
 
-<p align="center"><img src="reports/figures/crowd.png" width="620" alt="The 258 accounts seen in both periods went from 0.15 to 0.08. Accounts seen in one period only went from 0.33 to minus 0.01"></p>
+A Kitagawa decomposition attributes only 11% of the change between December to March and August to November to this shift. All other tweets fell from +0.23 to -0.06 over the same periods, which leads to the question of who wrote them.
 
-Of 7,790 accounts, only **258** show up both early and late in the year. Their mood moved by -0.08, which could be chance (95% interval -0.17 to 0.02). The large fall, -0.34, is between people who tweeted early and *other* people who tweeted late.
+## Same accounts and different accounts
 
-**So the data do not show that people changed their mind. A different crowd was talking.** Someone who is happy with a vaccine has little reason to keep tweeting about it. The 258 are not typical, since they tweet a lot, and my sample may have missed other returning accounts.
+Of 7,750 accounts seen in December to March or August to November, 261 appear in both periods. The choice of periods is arbitrary, so I repeated the comparison with two wider ones.
 
-## What the late crowd talked about
+<p align="center"><img src="reports/figures/accounts.png" width="760" alt="Change in mean sentiment with 95 percent intervals for three choices of the periods. Returning accounts change by minus 0.05 to minus 0.10, different accounts by minus 0.23 to minus 0.34"></p>
 
-<p align="center"><img src="reports/figures/topics.png" width="780" alt="Mood by topic early and late in the year. All topics except boosters fall"></p>
+| Periods compared | Same accounts (95% interval) | Different accounts (95% interval) |
+|---|---:|---:|
+| Dec to Mar, Aug to Nov | -0.08 (-0.17 to 0.00) | -0.34 (-0.38 to -0.31) |
+| Dec to Apr, Jul to Nov | -0.10 (-0.17 to -0.03) | -0.29 (-0.32 to -0.26) |
+| Dec to May, Jun to Nov | -0.05 (-0.11 to 0.00) | -0.23 (-0.26 to -0.20) |
 
-Almost every topic got more negative, even approval and effectiveness. Boosters are the exception.
+The change within accounts is negative in all three rows, and two of the intervals just reach zero. A regression with one intercept per account avoids the choice of periods and uses all 1,748 accounts with sampled tweets on more than one day. It gives a change of -0.09 over the full period (-0.17 to 0.00), against -0.46 for the trend over all tweets.
 
-## Can it be forecast?
+Returning accounts also started lower, at 0.15 against 0.33 for accounts seen only early. The more positive accounts were the ones that stopped appearing. Accounts are matched by creation time because display names can change. Matching by display name gives [similar results](reports/data/account_checks.csv).
 
-<p align="center"><img src="reports/figures/forecast.png" width="700" alt="Forecast error of four methods. Trend plus ARMA 0.84, same as a week ago 1.14, same as last day 1.47, average so far 1.54"></p>
+## News events
 
-A trend with ARMA errors beats the simple guesses, but on only 26 days in four weeks, and the same days were used to choose the model. For AstraZeneca there were too few tweets to test it.
+An interrupted time series model with autocorrelated errors estimates a level shift at three dates:
 
-## How good are the labels?
+<p align="center"><img src="reports/figures/events.png" width="740" alt="Estimated shifts at three events with 95 percent intervals. All intervals include zero and reach about 0.1 in either direction"></p>
 
-The model agrees with people on 68% of 300 general tweets. Examples in the prompt did not help (66%). There are no human labels for vaccine tweets, so if the model misreads late tweets more often than early ones, it would not show. Labelling a few hundred comes first. The next step is to follow a fixed set of accounts, the only way to see a real change of mind.
+I could not detect a shift at any of them, and shifts of about 0.1 in either direction cannot be ruled out. Two other Pfizer events were skipped because the model needs five observed days in the week on each side. Authorization for ages 12 to 15 (May 10) follows a gap in the data, and ages 5 to 11 (October 29) has four observed days in the week before. Relative to Moderna, full approval shows a shift of +0.11 (0.02 to 0.20). Moving the date by one to three weeks still gives 0.05 to 0.09, so the shift cannot be tied to the approval itself.
 
-## Data and code
+## Limitations
 
-<details>
-<summary>Data</summary>
+The labels come from a model that agrees with human labels on 68% of 300 general tweets and recognizes 45% of the neutral ones. No vaccine tweets have been labeled by hand. If the model misreads late tweets more often than early ones, every change reported here is affected. Hand-labeling 200 early and 200 late tweets would show whether that happens.
 
-[All COVID-19 Vaccines Tweets](https://www.kaggle.com/datasets/gpreda/all-covid19-vaccines-tweets)
-(Kaggle, G. Preda): ~228k tweets about Pfizer/BioNTech, Moderna, AstraZeneca, Covaxin,
-Sputnik V, Sinopharm and Sinovac, Dec 2020 to Nov 2021 (about 23k mention Pfizer/BioNTech). It supersedes the earlier
-Pfizer-only dataset with the same schema and a much longer time span.
-Download `vaccination_all_tweets.csv` into `data/archive/` (the default configured
-path), or pass `--data` to use another location.
+Daily sampling misses some returning accounts, and Twitter users do not represent the public.
 
-By default only Pfizer tweets are kept (`data.keywords` in the config). Pass
-`--keywords` with no values to analyse all vaccines, or e.g. `--keywords moderna`.
+A seven-day forecast (trend with ARMA errors) has a mean absolute scaled error of 0.84 for Pfizer against 1.14 for the best simple baseline, on 26 days that were also used to choose the model. For Moderna it scores 1.16 against 1.18 for the historical mean, which is no real gain.
 
-</details>
+## Reproduce
 
-<details>
-<summary>Pipeline, step by step</summary>
+Python 3.10 or later. The raw tweets ([Kaggle, G. Preda](https://www.kaggle.com/datasets/gpreda/all-covid19-vaccines-tweets)) are not in this repository. The statistical results run from the shareable tables in [`reports/data/`](reports/data/README.md), which hold no text and no account identifiers.
 
-| Stage | Module | What it does |
-|---|---|---|
-| Ingest | `data.py` | parse dates, de-duplicate, keyword filter |
-| Clean | `preprocess.py` | strip URLs, @handles, `#`, `RT`, HTML entities; keep casing, punctuation and emoji |
-| Few-shot source | `tweeteval.py` | TweetEval sentiment (SemEval-2017): shots come from *train*, the benchmark from *test* |
-| Annotate | `llm.py`, `sentiment.py` | Ollama chat with shots as prior turns, a JSON-schema-constrained label, `temperature=0` and a fixed seed, disk cache, retries; random sample of up to N tweets per day |
-| Benchmark | `benchmark.py` | accuracy, macro-F1 and confusion matrix on a class-balanced TweetEval test sample |
-| Aggregate | `aggregate.py` | daily `share_pos/neu/neg` and `polarity = share_pos - share_neg`; low-volume days are interpolated |
-| Diagnose | `diagnostics.py`, `plots.py` | ADF + KPSS stationarity, Ljung-Box, ACF/PACF, STL |
-| Model | `models.py` | mean (white noise), naive, seasonal naive, and polynomial trend + ARMA(p,q) chosen by AIC/BIC |
-| Evaluate | `backtest.py`, `metrics.py` | chronological hold-out plus rolling-origin backtest, scored on observed (non-interpolated) days only; MAE, RMSE, MASE, 95% interval coverage |
-| Explain | `analysis.py`, `explain.py` | PELT change points; ITS (trend + event steps + AR(1), MLE with missing days); Pfizer − Moderna difference series; placebo date shifts. Events are listed in `configs/events.yaml` |
-
-**Limitations.** No human-labelled vaccine tweets are used, so annotator quality
-is measured on general-domain TweetEval only. Labels on vaccine tweets are
-LLM-generated (silver) and no error correction is applied, so systematic
-annotator bias can show up in the series.
-
-</details>
-
-<details>
-<summary>Try it without a GPU, Ollama or Kaggle</summary>
-
-Python 3.10+ is required. Activate a virtual environment, then run:
-
-```bash
+```sh
 python -m pip install -e ".[dev]"
-vaxsent demo
 python -m pytest -q
+python scripts/reproduce.py             # change points, events, forecasts; several minutes
+python scripts/make_readme_figures.py   # figures above and reports/readme_numbers.csv
 ```
 
-The demo needs no GPU, network, Kaggle data or Ollama. It creates synthetic daily
-sentiment and exports the complete forecast pipeline to `outputs/demo/`.
-Demo results are synthetic and do not describe real vaccine sentiment.
-
-Daily aggregates from the existing annotation run are included in `reports/data/`.
-Reproduce the real statistical results without rerunning annotation:
-
-```bash
-python scripts/reproduce.py              # full grid, several minutes
-python scripts/reproduce.py --quick      # smaller grid for a first pass
-vaxsent run --config configs/quick.yaml --series reports/data/pfizer_daily.csv --out outputs/offline
-```
-
-`reports/results/` contains the recomputed real-data artifacts and previously
-saved TweetEval benchmark metrics. Raw tweet text and LLM caches are excluded
-from Git. See the [data card](reports/data/README.md),
-[methodology](docs/methodology.md) and [development guide](docs/development.md).
-
-</details>
-
-<details>
-<summary>Run everything</summary>
-
-```bash
-pip install -e ".[dev]"
-ollama pull qwen2.5:7b
-ollama serve                                         # keep running in another terminal
-vaxsent benchmark --config configs/default.yaml       # zero-shot vs human labels
-vaxsent benchmark --config configs/default.yaml --mode few_shot
-vaxsent run --config configs/default.yaml             # Pfizer, polarity series
-vaxsent run --keywords moderna --out outputs/moderna
-vaxsent run --keywords astrazeneca oxford vaxzevria --out outputs/astrazeneca
-vaxsent run --target share_neg --out outputs/neg     # share of negative tweets
-vaxsent run --keywords --out outputs/all_vaccines    # all vaccines
-vaxsent analyze                                      # change points + event impacts across vaccines
-pytest
-```
-
-Outputs in `outputs/`: `labelled_tweets.csv`, `sentiment_timeseries.csv`, `order_search.csv`,
-`trend_arma_summary.txt`, `backtest_folds.csv`, `forecast.csv`, `report.json`,
-and `figures/` (series, ACF/PACF, STL, hold-out forecast).
-`forecast.csv` exists only when backtest scores permit selecting a model.
-JSON metrics are null when evaluation is unavailable. Each backtest fold chooses
-its own ARMA order and interpolates only within its training window.
-
-</details>
-
-<details>
-<summary>Project layout</summary>
-
-```
-configs/default.yaml   all tunable parameters
-src/vaxsent/           package (see the table above)
-tests/                 unit and end-to-end tests on synthetic data
-scripts/reproduce.py   offline reproduction from real daily aggregates
-reports/data/          shareable daily aggregates, no tweet text
-reports/results/       verified statistical artifacts and provenance
-docs/                  methodology and development instructions
-.github/workflows/     Linux/Windows CI, tests and offline demo
-```
-
-</details>
+The [development guide](docs/development.md) describes the pipeline stages, the annotation run with Ollama, and an offline demo. [Methodology](docs/methodology.md) · [Event sources](docs/event-sources.md)

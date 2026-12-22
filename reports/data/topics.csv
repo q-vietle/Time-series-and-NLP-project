@@ -1,0 +1,15 @@
+topic,period,tweets,share_of_tweets,mean,sd
+Boosters,Dec-Mar,28,0.0048,0.2143,0.6299
+Approval and effectiveness,Dec-Mar,545,0.0934,0.3706,0.6955
+Children,Dec-Mar,39,0.0067,0.359,0.6684
+Delta and variants,Dec-Mar,92,0.0158,0.2065,0.7038
+Mandates and passports,Dec-Mar,24,0.0041,-0.25,0.794
+Side effects and deaths,Dec-Mar,284,0.0487,-0.1338,0.6749
+Company and money,Dec-Mar,106,0.0182,-0.1887,0.6777
+Boosters,Aug-Nov,759,0.1385,0.2767,0.6736
+Approval and effectiveness,Aug-Nov,802,0.1463,0.0486,0.7471
+Children,Aug-Nov,188,0.0343,0.0638,0.7285
+Delta and variants,Aug-Nov,183,0.0334,0.0273,0.7444
+Mandates and passports,Aug-Nov,181,0.033,-0.3315,0.7532
+Side effects and deaths,Aug-Nov,335,0.0611,-0.5552,0.6062
+Company and money,Aug-Nov,216,0.0394,-0.5278,0.6606

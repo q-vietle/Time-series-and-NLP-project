@@ -1,0 +1,10 @@
+check,matched_by,window,accounts,estimate,low,high
+"returning accounts, late minus early",creation time,Dec-Mar / Aug-Nov,261,-0.0817,-0.1681,0.0023
+"returning accounts, late minus early",creation time,Dec-Apr / Jul-Nov,387,-0.0964,-0.1665,-0.0279
+"returning accounts, late minus early",creation time,Dec-May / Jun-Nov,581,-0.0538,-0.1096,0.0009
+"within-account trend, first to last day",creation time,all tweets,1748,-0.0862,-0.1722,-0.0002
+"returning accounts, late minus early",display name,Dec-Mar / Aug-Nov,258,-0.0781,-0.1675,0.0124
+"returning accounts, late minus early",display name,Dec-Apr / Jul-Nov,374,-0.1063,-0.1834,-0.0258
+"returning accounts, late minus early",display name,Dec-May / Jun-Nov,567,-0.0662,-0.1283,-0.0041
+"within-account trend, first to last day",display name,all tweets,1784,-0.1038,-0.1961,-0.0115
+"trend over all tweets, first to last day",,all tweets,11267,-0.4624,,
