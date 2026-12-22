@@ -8,6 +8,7 @@
 
 1. **Sentiment về Pfizer giảm đều suốt năm:** polarity (tỉ lệ tích cực − tỉ lệ tiêu cực) đi từ khoảng +0.37 (12/2020) xuống khoảng −0.04 (8–11/2021). Trend ước lượng là −0.037 mỗi 30 ngày.
 2. **Đây là xu hướng chung của vaccine mRNA, không riêng Pfizer.** Moderna giảm cùng tốc độ (−0.035/30 ngày), và cả hai cùng gãy mạnh vào cuối tháng 7/2021 (Pfizer 28/7, Moderna 25/7). Chuỗi hiệu Pfizer − Moderna gần như không có trend (−0.006/30 ngày).
+   - **Phần lớn mức giảm là giữa những tài khoản khác nhau.** Trong 7.790 tài khoản, chỉ 258 tài khoản xuất hiện ở cả đầu kỳ (12–3) lẫn cuối kỳ (8–11). Nhóm này chỉ đổi −0.08 (KTC 95%: −0.17 đến 0.02), còn giữa các tài khoản chỉ xuất hiện một kỳ là −0.34. Dữ liệu vì vậy chưa cho thấy mọi người đổi ý.
 3. **Không sự kiện riêng lẻ nào giải thích được mức giảm của Pfizer.** Trong mô hình ITS, cả 3 sự kiện đủ dữ liệu đều có tác động nhỏ và không có ý nghĩa thống kê (|hiệu ứng| ≤ 0.034; p > 0.45).
 4. **Các so sánh giữa hai vaccine cho tín hiệu yếu:**
    - Sau khi FDA phê duyệt chính thức Pfizer, khoảng cách Pfizer so với Moderna tăng +0.11 (p Holm = 0.018). Tuy nhiên placebo test cho thấy đây là sự nới dần, không phải một bước nhảy đúng ngày.
